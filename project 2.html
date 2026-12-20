@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волейбол</title>
+    <style>
+        /* Базові стилі сторінки */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #222222;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Шапка сайту */
+        header {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        /* Горизонтальне меню */
+        nav {
+            background-color: #152b47;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+            color: #ffd166;
+        }
+
+        nav a.active {
+            color: #ffd166;
+            text-decoration: underline;
+        }
+
+        /* Основний контейнер */
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            min-height: 450px;
+        }
+
+        /* Сторінки (перемикаються миттєво) */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            color: #1e3a5f;
+            border-bottom: 2px solid #1e3a5f;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #1e3a5f;
+            margin-top: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* Картинки */
+        .main-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #999999;
+            margin: 10px 0;
+            display: block;
+        }
+
+        /* Таблиця */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid #888888;
+        }
+
+        th {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        /* Сітка галереї */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-item {
+            border: 1px solid #cccccc;
+            padding: 10px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            display: block;
+        }
+
+        .gallery-item p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .gallery-item p {
+            margin: 8px 0 0 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Форма контактів */
+        form {
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #888888;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        button[type="submit"] {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #1e3a5f;
+            color: #ffffff;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #152b47;
+        }
+
+        /* Повідомлення після відправки форми */
+        #form-result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            display: none;
+        }
+
+        #form-error {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+            color: #b71c1c;
+            display: none;
+        }
+
+        /* Підвал сайту */
+        footer {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Для мобільних екранів */
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <h1>Волейбол</h1>
+    </header>
+
+    <!-- Меню -->
+    <nav>
+        <a onclick="showPage('home')" id="link-home" class="active">Головна</a>
+        <a onclick="showPage('rules')" id="link-rules">Правила</a>
+        <a onclick="showPage('history')" id="link-history">Історія</a>
+        <a onclick="showPage('contacts')" id="link-contacts">Контакти</a>
+    </nav>
+
+    <!-- Основний зміст -->
+    <main>
+
+        <!-- 1. Головна -->
+        <div id="page-home" class="page active">
+            <h2>Про волейбол</h2>
+            <p>
+                Волейбол — це командна спортивна гра з м'ячем, у якій дві команди змагаються на спеціальному майданчику, розділеному сіткою.
+                Головна мета кожної команди — перекинути м'яч через сітку так, щоб він упав на половині поля суперника, або змусити суперника припуститися помилки.
+            </p>
+
+            <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/860x400/1e3a5f/ffffff?text=Волейбол'"
+                 alt="Гра у волейбол" class="main-img">
+
+            <h3>Основні факти про гру</h3>
+            <ul>
+                <li>У класичному волейболі на майданчику грають 6 гравців у кожній команді.</li>
+                <li>Гравець має право торкатися м'яча руками або будь-якою іншою частиною тіла.</li>
+                <li>Команда може зробити не більше 3 торкань м'яча перед тим, як відправити його на бік суперника.</li>
+                <li>Волейбол входить до програми літніх Олімпійських ігор.</li>
+                <li>Існує також пляжний волейбол, у який грають 2 на 2 на піску.</li>
+            </ul>
+        </div>
+
+        <!-- 2. Правила -->
+        <div id="page-rules" class="page">
+            <h2>Правила гри</h2>
+            <p>
+                Партія у волейболі триває до 25 очок. Щоб перемогти в партії, команда повинна мати перевагу щонайменше у 2 очки.
+                Зазвичай матч грають до трьох виграних партій. Якщо рахунок за партіями 2:2, грається вирішальна п'ята партія до 15 очок.
+            </p>
+
+            <h3>Основні параметри майданчика та гри</h3>
+            <table>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Значення</th>
+                </tr>
+                <tr>
+                    <td>Розмір майданчика</td>
+                    <td>18 × 9 метрів</td>
+                </tr>
+                <tr>
+                    <td>Кількість гравців на полі</td>
+                    <td>6 гравців у команді</td>
+                </tr>
+                <tr>
+                    <td>Висота сітки (чоловіки)</td>
+                    <td>2,43 м</td>
+                </tr>
+                <tr>
+                    <td>Висота сітки (жінки)</td>
+                    <td>2,24 м</td>
+                </tr>
+                <tr>
+                    <td>Очок для перемоги в партії</td>
+                    <td>25 очок (у 5-й партії — 15)</td>
+                </tr>
+                <tr>
+                    <td>Максимум торкань на команду</td>
+                    <td>3 торкання (блок не рахується)</td>
+                </tr>
+            </table>
+
+            <h3>Основні заборони</h3>
+            <ol>
+                <li>Не можна ловити, утримувати або кидати м'яч.</li>
+                <li>Один і той самий гравець не може торкатися м'яча двічі поспіль (крім гри після блоку).</li>
+                <li>Заборонено торкатися верхнього краю сітки під час ігрової дії.</li>
+                <li>Не можна заступати за лінію під час виконання подачі.</li>
+            </ol>
+        </div>
+
+        <!-- 3. Історія -->
+        <div id="page-history" class="page">
+            <h2>Історія волейболу</h2>
+            <p>
+                Волейбол з'явився у 1895 році в США. Його винайшов викладач фізичного виховання Вільям Дж. Морган у місті Голіок (штат Массачусетс).
+                Він хотів створити цікаву гру для занять у спортивному залі, яка б не була такою жорсткою, як баскетбол.
+            </p>
+            <p>
+                Спочатку Морган натягнув тенісну сітку на висоті приблизно 198 сантиметрів і назвав нову гру «мінтонет».
+                Пізніше професор Альфред Галстед запропонував назву «волейбол» (від англійського слова «volley» — удар з льоту), оскільки м'яч потрібно було відбивати в повітрі, не даючи йому впасти на підлогу.
+            </p>
+
+            <h3>Важливі дати</h3>
+            <ul>
+                <li><strong>1895 рік</strong> — Вільям Морган винайшов гру у США.</li>
+                <li><strong>1896 рік</strong> — гра отримала офіційну назву «волейбол».</li>
+                <li><strong>1947 рік</strong> — у Парижі засновано Міжнародну федерацію волейболу (FIVB).</li>
+                <li><strong>1964 рік</strong> — волейбол уперше увійшов до програми Олімпійських ігор у Токіо.</li>
+                <li><strong>1996 рік</strong> — пляжний волейбол став олімпійським видом спорту в Атланті.</li>
+            </ul>
+        </div>
+
+      
+
+        <!-- 5. Контакти -->
+        <div id="page-contacts" class="page">
+            <h2>Контакти</h2>
+            <p>Якщо маєте запитання або пропозиції, заповніть форму нижче.</p>
+
+            <form id="contact-form">
+                <label for="name">Ім'я:</label>
+                <input type="text" id="name" placeholder="Введіть ваше ім'я">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="example@mail.com">
+
+                <label for="message">Повідомлення:</label>
+                <textarea id="message" rows="5" placeholder="Напишіть ваше повідомлення..."></textarea>
+
+                <button type="submit">Відправити</button>
+            </form>
+
+            <div id="form-result"></div>
+            <div id="form-error"></div>
+        </div>
+
+    </main>
+
+    <!-- Підвал сайту -->
+    <footer>
+        <p></p>
+    </footer>
+
+    <!-- Простий JavaScript для перемикання сторінок і форми -->
+    <script>
+        function showPage(pageId) {
+            // Ховаємо всі сторінки
+            var pages = document.getElementsByClassName('page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+
+            // Показуємо потрібну сторінку
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Знімаємо виділення з усіх посилань
+            var links = document.querySelectorAll('nav a');
+            for (var j = 0; j < links.length; j++) {
+                links[j].classList.remove('active');
+            }
+
+            // Виділяємо активне посилання
+            document.getElementById('link-' + pageId).classList.add('active');
+        }
+
+        // Обробка форми контактів
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var message = document.getElementById('message').value.trim();
+            var resultBox = document.getElementById('form-result');
+            var errorBox = document.getElementById('form-error');
+
+            resultBox.style.display = 'none';
+            errorBox.style.display = 'none';
+
+            resultBox.textContent = 'Дякуємо, ' + name + '! Ваше повідомлення відправлено.';
+            resultBox.style.display = 'block';
+            document.getElementById('contact-form').reset();
+        });
+    </script>
+
+</body>
+</html>
